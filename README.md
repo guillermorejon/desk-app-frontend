@@ -4,6 +4,23 @@ Aplicación web para la reserva de puestos de trabajo en oficina (*hot desking*)
 
 La API está en el repositorio [desk-app-backend](https://github.com/guillermorejon/desk-app-backend).
 
+## Contexto
+
+Proyecto desarrollado durante mis prácticas formativas. Este repositorio recoge su estado final y se mantiene cerrado como muestra de ese trabajo.
+
+Para publicarlo solo se han hecho estos cambios, sin añadir funcionalidad:
+
+- Renombrado del proyecto y sustitución del logo por uno sin marca.
+- Retirada del plano real de la oficina y de la configuración de entorno (`.env`).
+- Carga bajo demanda de las vistas del router para reducir el bundle inicial.
+
+## Funcionalidades
+
+- **Inicio**: filtros de oficina y fecha, y mapa de la planta con los puestos disponibles.
+- **Reservas**: listado de las reservas propias con sus acciones (confirmar, cancelar).
+- **Administración**: alta de oficinas y gestión de los puestos de cada una.
+- **Sesión**: inicio de sesión con Microsoft (OAuth2 gestionado por el backend) y foto de perfil del usuario.
+
 ## Stack
 
 - Vue 3 y TypeScript
