@@ -1,20 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
-// Layouts
+// Layout: se carga siempre, por eso va en el bundle principal
 import MainLayout from '../layouts/MainLayout.vue'
 
+import { API_URL } from '@/utils/api'
+
+// Vistas cargadas bajo demanda (code-splitting): cada una genera su propio chunk
 // Vistas Principales (Nivel 1)
-import AdminView from '../views/AdminView.vue'
-import HomeView from '../views/HomeView.vue'
-import ReservasView from '../views/ReservasView.vue'
+const HomeView = () => import('../views/HomeView.vue')
+const ReservasView = () => import('../views/ReservasView.vue')
+const AdminView = () => import('../views/AdminView.vue')
 
 // Componentes de Administración (Nivel 2 - Hijos de Admin)
-import AdminDeskManager from '@/components/admin/AdminDeskManager.vue'
-import AdminPanel from '@/components/admin/AdminPanel.vue'
-import OfficeCreateForm from '@/components/admin/OfficeCreateForm.vue'
-
-import { API_URL } from '@/utils/api'
+const AdminPanel = () => import('@/components/admin/AdminPanel.vue')
+const AdminDeskManager = () => import('@/components/admin/AdminDeskManager.vue')
+const OfficeCreateForm = () => import('@/components/admin/OfficeCreateForm.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
