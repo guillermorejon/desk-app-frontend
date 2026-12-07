@@ -1,5 +1,5 @@
-# Mapas de planta
+# Floor plans
 
-Coloca aquí los planos de planta en SVG. Cada oficina indica su archivo en el campo `mapSvg`, que la app sirve desde `/maps/<mapSvg>`.
+Put the SVG floor plans here. Each office names its file in the `mapSvg` field, which the app serves from `/maps/<mapSvg>`.
 
-Los archivos `.svg` de esta carpeta están ignorados por Git.
+The `.svg` files in this folder are ignored by Git.

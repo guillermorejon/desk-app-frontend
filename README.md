@@ -1,55 +1,55 @@
 # Desk App – Frontend
 
-Aplicación web para la reserva de puestos de trabajo en oficina (*hot desking*). Desde ella se elige oficina y fecha, se ven los puestos libres sobre el mapa de la planta y se gestionan las reservas propias. Incluye un panel de administración para oficinas y puestos.
+Web application for booking office desks (*hot desking*). Users pick an office and a date, see the free desks on the floor map and manage their own bookings. It includes an admin panel for offices and desks.
 
-La API está en el repositorio [desk-app-backend](https://github.com/guillermorejon/desk-app-backend).
+The API lives in the [desk-app-backend](https://github.com/guillermorejon/desk-app-backend) repository.
 
-## Contexto
+## Context
 
-Proyecto desarrollado durante mis prácticas formativas. Este repositorio recoge su estado final y se mantiene cerrado como muestra de ese trabajo.
+Project developed during my internship. This repository holds its final state and is kept closed as a sample of that work.
 
-Para publicarlo solo se han hecho estos cambios, sin añadir funcionalidad:
+Only these changes were made to publish it, with no new functionality:
 
-- Renombrado del proyecto y sustitución del logo por uno sin marca.
-- Retirada del plano real de la oficina y de la configuración de entorno (`.env`).
-- Carga bajo demanda de las vistas del router para reducir el bundle inicial.
+- Renamed the project and replaced the logo with an unbranded one.
+- Removed the real office floor plan and the environment configuration (`.env`).
+- Lazy-loaded the router views to reduce the initial bundle.
 
-## Funcionalidades
+## Features
 
-- **Inicio**: filtros de oficina y fecha, y mapa de la planta con los puestos disponibles.
-- **Reservas**: listado de las reservas propias con sus acciones (confirmar, cancelar).
-- **Administración**: alta de oficinas y gestión de los puestos de cada una.
-- **Sesión**: inicio de sesión con Microsoft (OAuth2 gestionado por el backend) y foto de perfil del usuario.
+- **Home**: office and date filters, and a floor map with the available desks.
+- **Bookings**: list of your own bookings with their actions (confirm, cancel).
+- **Admin**: create offices and manage the desks of each one.
+- **Session**: sign-in with Microsoft (OAuth2 handled by the backend) and the user's profile photo.
 
 ## Stack
 
-- Vue 3 y TypeScript
+- Vue 3 and TypeScript
 - Vite
-- Vuetify y Material Design Icons
-- Pinia (estado) y Vue Router
+- Vuetify and Material Design Icons
+- Pinia (state) and Vue Router
 - Axios
 
-## Puesta en marcha
+## Getting started
 
-Requisitos: Node.js `^20.19.0` o `>=22.12.0`, y el backend en marcha.
+Requirements: Node.js `^20.19.0` or `>=22.12.0`, and the backend running.
 
-1. Copia `.env.example` a `.env` y ajusta la URL del backend (`VITE_API_URL`).
-2. Instala las dependencias y arranca el servidor de desarrollo:
+1. Copy `.env.example` to `.env` and set the backend URL (`VITE_API_URL`).
+2. Install the dependencies and start the dev server:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-La aplicación se abre en `http://localhost:5173`.
+The app opens at `http://localhost:5173`.
 
-Los planos de planta no se incluyen en el repositorio: coloca tus SVG en `public/maps/` (ver [public/maps/README.md](public/maps/README.md)).
+Floor plans are not included in the repository: put your SVG files in `public/maps/` (see [public/maps/README.md](public/maps/README.md)).
 
 ## Scripts
 
-| Comando           | Descripción                                   |
-| ----------------- | --------------------------------------------- |
-| `npm run dev`     | Servidor de desarrollo con recarga en caliente |
-| `npm run build`   | Type-check y build de producción              |
-| `npm run preview` | Sirve el build de producción                  |
-| `npm run lint`    | Linter                                        |
+| Command           | Description                     |
+| ----------------- | ------------------------------- |
+| `npm run dev`     | Dev server with hot reload      |
+| `npm run build`   | Type-check and production build |
+| `npm run preview` | Serves the production build     |
+| `npm run lint`    | Linter                          |
